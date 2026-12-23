@@ -72,12 +72,22 @@ Update these values in:
 - `src/components/marketing/*` — reusable marketing blocks (section headers, accordion, carousel, diagrams)
 - `src/components/marketing/sections/home/*` — Home page sections
 
-## Contact form (placeholder endpoint)
+## Contact form
 
 - UI: `src/components/marketing/ContactForm.tsx`
 - API handler: `src/app/api/contact/route.ts`
 
-The API currently validates and returns a success response (no email/CRM integration yet). Replace it with your production integration when ready.
+- Topics, limits and email layout: `src/lib/contact.ts`
+
+Messages are emailed through [Resend](https://resend.com). Until `RESEND_API_KEY` is set, the form tells visitors their message wasn't sent and offers to open it in their email app.
+
+| Variable | Needed | What it is |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | API key from the Resend dashboard |
+| `RESEND_FROM_EMAIL` | Yes, in production | Sender address on a domain verified in Resend |
+| `CONTACT_EMAIL` | No | Who receives messages. Defaults to the address in `src/content/site-config.ts` |
+
+Visitors' addresses are set as reply-to, so replying to the email answers them directly.
 
 ## SEO
 

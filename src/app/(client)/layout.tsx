@@ -1,3 +1,4 @@
+import { FestiveSeason } from "@/components/festive/FestiveSeason";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 
@@ -13,6 +14,7 @@ export default function HomeLayout({
         {children}
       </main>
       <Footer />
+      <FestiveSeason />
     </div>
   );
 }

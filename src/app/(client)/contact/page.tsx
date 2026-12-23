@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { siteConfig } from "@/content/site-config";
+import { isContactTopic } from "@/lib/contact";
 import { Container } from "@/components/site/Container";
 import { ContactForm } from "@/components/marketing/ContactForm";
 import { FadeIn } from "@/components/marketing/motion/FadeIn";
@@ -15,26 +16,13 @@ export const metadata: Metadata = {
     "Contact MechAfrica for partnerships, support, and app access inquiries.",
 };
 
-function normalizeTopic(value: string | undefined) {
-  const v = (value || "").toLowerCase();
-  if (v === "agents") return "agents";
-  if (v === "partnership") return "partnership";
-  if (v === "support") return "support";
-  if (v === "app_help") return "app_help";
-  return "general";
-}
-
-export default function ContactPage({
+export default async function ContactPage({
   searchParams,
 }: {
-  searchParams?: { topic?: string };
+  searchParams: Promise<{ topic?: string | string[] }>;
 }) {
-  const defaultTopic = normalizeTopic(searchParams?.topic) as
-    | "partnership"
-    | "support"
-    | "app_help"
-    | "general"
-    | "agents";
+  const { topic } = await searchParams;
+  const defaultTopic = isContactTopic(topic) ? topic : "general";
 
   return (
     <>
