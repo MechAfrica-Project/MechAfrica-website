@@ -16,8 +16,7 @@ export function AppShowcase() {
             Clear journeys for every role
           </h2>
           <p className="mx-auto mt-3 max-w-[370px] text-[11px] font-medium leading-[1.45] text-primary/80 md:mt-8 md:max-w-none md:text-[22px]">
-            MechAfrica is designed to support how services actually move — from
-            demand to delivery to coordination.
+            Farmers grow. Providers deliver. Agents connect the next steps.
           </p>
           <Button
             asChild

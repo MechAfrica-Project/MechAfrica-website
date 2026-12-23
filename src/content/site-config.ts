@@ -26,9 +26,9 @@ export type SiteFaqItem = {
 
 export const siteConfig = {
   name: "MechAfrica",
-  tagline: "Connecting farmers to the services that power agriculture",
+  tagline: "Farm services. Produce markets. Equipment access.",
   description:
-    "MechAfrica is a Ghana-first digital agricultural services platform connecting farmers to ploughing, harrowing, planting, spraying, fertilization, harvesting, threshing, bagging, transport, and technical support — through mobile apps and USSD, with role-based tools for providers and field teams.",
+    "MechAfrica connects farmers to agricultural services and introduces Markets for produce sales and equipment sourcing, with sales agent support. Built in Ghana for the realities of farming.",
   url: "https://mechafrica.com",
 
   ussd: {
@@ -46,7 +46,7 @@ export const siteConfig = {
       appStore: "https://example.com/providers-app-store",
     },
     agents: {
-      waitlist: "/contact?topic=agents",
+      contact: "mailto:hello@mechafrica.com?subject=MechAfrica%20agent%20access",
     },
   },
 
@@ -70,13 +70,15 @@ export const siteConfig = {
 export const navItems: SiteNavItem[] = [
   { label: "Home", href: "/" },
   {
-    label: "Solution",
+    label: "Solutions",
     children: [
       { label: "For Farmers", href: "/solutions/farmers" },
       { label: "For Service Providers", href: "/solutions/service-providers" },
       { label: "For Agents", href: "/solutions/agents" },
     ],
   },
+  { label: "Markets", href: "/markets" },
+  { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -241,12 +243,12 @@ export const globalFaq: SiteFaqItem[] = [
   {
     question: "What is MechAfrica?",
     answer:
-      "MechAfrica is a digital agricultural services platform in Ghana that connects farmers to a wide range of farm services — through mobile apps and USSD, with role-based tools for service providers and field teams.",
+      "MechAfrica connects farmers to farm services in Ghana. Markets adds agent-supported produce sales and equipment sourcing, rolling out in phases.",
   },
   {
     question: "Who can use it?",
     answer:
-      "Farmers request services. Service providers manage and deliver jobs. Agents support onboarding and coordination (the Agents App is planned for a future release).",
+      "Farmers request services and can sell produce through Markets as access rolls out. Service providers deliver jobs and source equipment. Field agents coordinate services; MechAfrica-appointed sales agents support Market requests.",
   },
   {
     question: "Is it only for Ghana?",
@@ -274,9 +276,13 @@ export const globalFaq: SiteFaqItem[] = [
       "Yes. Service providers use a dedicated app for requests, scheduling, teams/equipment, and completion tracking.",
   },
   {
-    question: "Is the agents app available now?",
+    question: "How do sales agents get access?",
     answer:
-      "Not yet. The Agents App is planned for a future release. You can join the waitlist to learn about pilots and release timing.",
+      "MechAfrica appoints and onboards sales agents. They use the Agents App to verify produce requests, coordinate buyer offers and support equipment sourcing. Contact the team about agent access.",
+  },
+  {
+    question: "What can I do with Markets?",
+    answer: "Farmers can submit produce for sale; service providers can request tractors and agricultural drones. A sales agent coordinates verification, offers and quotes. Availability is being rolled out in phases. Markets access through USSD has not yet been announced.",
   },
   {
     question: "How do I partner with MechAfrica?",
@@ -301,6 +307,7 @@ export const farmerServices = [
   "Drone services (where available)",
   "Transportation and logistics",
   "Technicians and operators",
+  "Markets: sell produce (phased rollout)",
 ] as const;
 
 export type ServiceCategoryKey =
@@ -313,7 +320,8 @@ export type ServiceCategoryKey =
   | "bagging"
   | "drone"
   | "logistics"
-  | "technical";
+  | "technical"
+  | "markets";
 
 export type ServiceCategory = {
   key: ServiceCategoryKey;
@@ -322,6 +330,7 @@ export type ServiceCategory = {
 };
 
 export const serviceCategories: ServiceCategory[] = [
+  { key: "markets", title: "Markets", services: ["Sell produce", "Source equipment (phased rollout)"] },
   { key: "land-prep", title: "Land preparation", services: ["Ploughing", "Harrowing", "Ripping"] },
   { key: "planting", title: "Planting", services: ["Planting", "Seeding"] },
   { key: "spraying", title: "Spraying", services: ["Spraying", "Input application"] },
@@ -378,9 +387,9 @@ export const downloadScreenshots: AppScreenshot[] = [
   },
   {
     audience: "Agents App",
-    title: "Support onboarding and coordination",
+    title: "Field support and Market coordination",
     description:
-      "Planned release: workflows for onboarding, follow-ups, issue management, and operational notifications.",
+      "Field agents support services. Appointed sales agents coordinate produce sales and equipment quotes. Access is managed by MechAfrica.",
     imageSrc: "/images/screenshots/agents-01.png",
   },
 ];

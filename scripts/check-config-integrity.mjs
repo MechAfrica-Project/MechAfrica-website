@@ -17,7 +17,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 /** A line this long in hand-written source is always either minified or hostile. */
 const MAX_LINE = 500;
@@ -42,11 +42,28 @@ const SKIP = [
 ];
 
 function trackedFiles() {
+  // Direct deployment archives omit Git metadata. Scan the uploaded source
+  // instead, retaining the same checks used for repository-based builds.
+  if (!existsSync(".git")) return uploadedFiles(".");
   const out = execFileSync("git", ["ls-files", "-z"], {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
   });
   return out.split("\0").filter(Boolean);
+}
+
+function uploadedFiles(directory, prefix = "") {
+  const files = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = `${prefix}${entry.name}`;
+    if ([".git", ".vercel", "node_modules", ".next", "dist", "build", "generated"].includes(entry.name)) continue;
+    if (entry.isDirectory()) {
+      files.push(...uploadedFiles(`${directory}/${entry.name}`, `${path}/`));
+    } else if (entry.isFile() && SOURCE_FILE.test(path)) {
+      files.push(path);
+    }
+  }
+  return files;
 }
 
 const findings = [];

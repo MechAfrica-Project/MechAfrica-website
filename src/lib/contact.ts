@@ -6,7 +6,7 @@ export const contactTopics = [
   { value: "partnership", label: "Partnership inquiry", description: "Pilots, districts, institutions, integration" },
   { value: "support", label: "Support inquiry", description: "Help using MechAfrica or resolving an issue" },
   { value: "app_help", label: "App / help inquiry", description: "Downloads, access methods, troubleshooting" },
-  { value: "agents", label: "Agents waitlist", description: "Learn about Agents App pilots and rollout" },
+  { value: "agents", label: "Agent access inquiry", description: "Ask about MechAfrica-managed agent access" },
   { value: "general", label: "General inquiry", description: "Anything else" },
 ] as const;
 

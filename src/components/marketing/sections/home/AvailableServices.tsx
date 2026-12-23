@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { IMAGES } from "@/lib/images";
 import { Container } from "@/components/site/Container";
@@ -12,11 +13,12 @@ const services = [
   { label: "Planting", image: IMAGES.marketing.planting },
   { label: "Spraying", image: IMAGES.marketing.spraying },
   { label: "Fertilization", image: IMAGES.marketing.fertilization },
-  { label: "Drone", image: IMAGES.marketing.drone },
+  { label: "Drone services", image: IMAGES.marketing.drone },
   { label: "Harvesting", image: IMAGES.marketing.harvesting },
   { label: "Threshing", image: IMAGES.marketing.threshing },
   { label: "Bagging", image: IMAGES.marketing.bagging },
   { label: "Transportation", image: IMAGES.marketing.transportation },
+  { label: "Markets", image: "/images/marketing/markets-produce.webp" },
 ];
 
 export function AvailableServices() {
@@ -36,7 +38,7 @@ export function AvailableServices() {
             Available Services
           </h2>
           <p className="mt-3 text-[11px] font-medium text-primary/80 md:mt-7 md:text-[21px]">
-            From land preparation to harvest, bagging, and transport — and more
+            From preparing your land to finding your next opportunity.
           </p>
         </FadeIn>
 
@@ -52,9 +54,7 @@ export function AvailableServices() {
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 />
               </div>
-              <span className="text-center text-[12px] font-bold leading-tight text-primary md:text-[25px]">
-                {s.label}
-              </span>
+              {s.label === "Markets" ? <Link href="/markets" className="text-center text-[12px] font-bold leading-tight text-primary md:text-[25px]">Markets</Link> : <span className="text-center text-[12px] font-bold leading-tight text-primary md:text-[25px]">{s.label}</span>}
             </div>
           ))}
         </StaggerReveal>

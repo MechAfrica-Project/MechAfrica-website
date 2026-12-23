@@ -19,6 +19,7 @@ const iconMap: Record<ServiceCategoryKey, LucideIcon> = {
   drone: Radar,
   logistics: Truck,
   technical: Wrench,
+  markets: Package,
 };
 
 export function ServiceCategoriesSection({

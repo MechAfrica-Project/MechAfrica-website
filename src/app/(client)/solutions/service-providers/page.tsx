@@ -7,13 +7,13 @@ import { SolutionAppSection } from "@/components/marketing/SolutionAppSection";
 export const metadata: Metadata = {
   title: "For Service Providers | MechAfrica",
   description:
-    "The MechAfrica Service Provider App helps you receive requests, manage jobs, assign assets and teams, and track delivery.",
+    "Manage farm service jobs and source tractors and agricultural drones through MechAfrica Markets.",
 };
 
 export default function ServiceProvidersPage() {
   return (
     <SolutionAppSection
-      heading="Service App"
+      heading="Service Provider App"
       heroImage={IMAGES.marketing.serviceProviderFactory}
       heroAlt="Agricultural service workshop with tractors and equipment"
       phoneImage={IMAGES.marketing.providersApp}
@@ -21,10 +21,10 @@ export default function ServiceProvidersPage() {
       phoneWidth={447}
       phoneHeight={558}
       paragraphs={[
-        "MechAfrica empowers agricultural service providers with a dedicated operations platform designed to help them receive, manage, and deliver farming services efficiently at scale.",
-        "Through the provider app, tractor owners, spraying teams, harvest operators, logistics providers, and other agricultural specialists can receive verified service requests directly from farmers, respond quickly to demand, and manage ongoing jobs from one centralized system.",
-        "The platform enables providers to schedule tasks, coordinate operators, assign machinery, monitor active requests in real time, and keep farmers updated throughout the service process.",
-        "With smart workflow management and location-based coordination, service providers can optimize operations across multiple farms and regions while reducing delays and inefficiencies. Built with both mobile app and offline-first support, MechAfrica ensures providers stay connected and productive even in low-network environments, creating a more reliable and scalable agricultural service ecosystem.",
+        "Receive farm service requests, schedule jobs, and manage your operators and equipment in one place.",
+        "Ready to grow your business? Markets helps you source tractors and agricultural drones through specialist suppliers.",
+        "Share what you need. A MechAfrica sales agent checks supplier availability and coordinates a quote before you decide.",
+        "Confirm specifications, price, delivery and support terms before proceeding. Markets access is rolling out in phases.",
       ]}
       banner={{
         type: "qr",

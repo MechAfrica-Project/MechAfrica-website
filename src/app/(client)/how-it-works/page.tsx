@@ -23,6 +23,8 @@ import { EcosystemDiagram } from "@/components/marketing/EcosystemDiagram";
 import { FadeIn } from "@/components/marketing/motion/FadeIn";
 import { StaggerReveal } from "@/components/marketing/motion/StaggerReveal";
 
+import { MarketJourney } from "@/components/marketing/MarketJourney";
+
 export const metadata: Metadata = {
   title: "How It Works | MechAfrica",
   description:
@@ -43,9 +45,9 @@ const providerFlow = [
 ];
 
 const agentFlow = [
-  { title: "Onboard users", text: "Support onboarding and profile readiness for farmers and providers." },
-  { title: "Coordinate operations", text: "Help resolve bottlenecks and improve delivery reliability." },
-  { title: "Support issues", text: "Manage follow-ups and field-level support workflows." },
+  { title: "Support services", text: "Field agents help with onboarding and service coordination." },
+  { title: "Verify Market requests", text: "Sales agents check produce and equipment requirements." },
+  { title: "Coordinate offers", text: "Sales agents work with buyers and suppliers on the next steps." },
 ];
 
 const infrastructure = [
@@ -56,7 +58,7 @@ const infrastructure = [
   { title: "Location-aware operations", text: "Better routing and coordination across districts.", icon: MapPin },
   { title: "Trusted workflows", text: "Clear steps and accountability improve reliability over time.", icon: ShieldCheck },
   { title: "Routing and coordination", text: "Match demand to providers and track delivery end-to-end.", icon: Route },
-  { title: "Agent support", text: "Field support for onboarding and coordination (planned).", icon: Users },
+  { title: "Agent support", text: "Field agents coordinate services. Sales agents support Market requests.", icon: Users },
   { title: "Field-ready design", text: "Practical UX built for on-the-ground realities.", icon: Compass },
 ];
 
@@ -67,7 +69,7 @@ export default function HowItWorksPage() {
         heroImage={IMAGES.marketing.logistics}
         heroAlt="Service providers loading produce for transport"
         heading="How MechAfrica works"
-        description="Requests move from farmer to provider to completion — supported by USSD access, offline-first workflows, and clear status updates."
+        description="Request farm services, sell produce or source equipment. Each journey connects you with the right people."
         cta={
           <>
             <Button asChild className="h-11 rounded-full bg-primary px-5 text-white hover:bg-primary/90">
@@ -91,8 +93,7 @@ export default function HowItWorksPage() {
               A connected network, not a single app
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
-              Farmers request services, providers deliver, and agents support onboarding and
-              coordination.
+              Farmers request services and sell produce. Providers deliver jobs and source equipment. Agents help coordinate the next steps.
             </p>
           </div>
           <FadeIn className="mt-10">
@@ -185,11 +186,11 @@ export default function HowItWorksPage() {
               <div className="flex items-start justify-between gap-2">
                 <div className="font-serif text-lg font-bold text-primary">For agents</div>
                 <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  Planned release
+                  Managed access
                 </span>
               </div>
               <p className="mt-2 text-sm text-primary/80">
-                Onboard → support → coordinate (coming soon)
+                Field support and sales coordination
               </p>
               <ol className="mt-5 space-y-3">
                 {agentFlow.map((s, idx) => (
@@ -208,6 +209,8 @@ export default function HowItWorksPage() {
           </StaggerReveal>
         </Container>
       </section>
+
+      <MarketJourney />
 
       <section id="infrastructure" className="bg-muted/60 py-12 sm:py-16 md:py-20">
         <Container>

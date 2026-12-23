@@ -11,6 +11,8 @@ import Image from "next/image";
 const quickLinks = [
   { label: "About", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
+  { label: "Markets", href: "/markets" },
+  { label: "Partners", href: "/partners" },
   { label: "Impact", href: "/impact" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -50,8 +52,7 @@ export async function Footer() {
         priority
       />
             <p className="max-w-md text-sm text-muted-foreground">
-              MechAfrica connects farmers struggling to find timely, reliable services to Providers who
-              struggle with visibility and coordination — via mobile apps and USSD.
+              Farm services. Produce markets. Equipment access. MechAfrica connects agriculture, with people to support the next step.
             </p>
 
             <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">

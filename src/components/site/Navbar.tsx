@@ -49,7 +49,7 @@ function DesktopNav() {
   }, []);
 
   return (
-    <div className="hidden items-center gap-6 lg:flex">
+    <div className="hidden items-center gap-2 lg:flex">
       {navItems.map((item) => {
         if ("href" in item) {
           const active = isActivePath(pathname, item.href);
@@ -58,7 +58,7 @@ function DesktopNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-full px-5 py-3 text-[15px] font-medium text-[#151915] transition-colors hover:text-primary",
+                "rounded-full px-3 py-3 text-[15px] font-medium text-[#151915] transition-colors hover:text-primary",
                 active && "border border-[#d9ddd8] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.05)]"
               )}
             >
@@ -198,7 +198,7 @@ function MobileNav() {
 export function Navbar() {
   return (
     <header className="relative z-50 bg-white">
-      <div className="mx-auto flex h-[104px] w-full max-w-[1128px] items-center justify-between gap-8 px-5 sm:px-6">
+      <div className="mx-auto flex h-[104px] w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-6">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow"
@@ -213,8 +213,8 @@ export function Navbar() {
         <DesktopNav />
 
         <div className="hidden items-center gap-3 lg:flex">
-          <UssdButton code={siteConfig.ussd.code} telHref={siteConfig.ussd.telHref} className="h-[58px] px-8 text-primary" />
-          <Button asChild className="h-[58px] rounded-full bg-primary px-12 text-[15px] font-medium text-white hover:bg-primary/90">
+          <UssdButton code={siteConfig.ussd.code} telHref={siteConfig.ussd.telHref} className="h-[58px] px-5 text-primary" />
+          <Button asChild className="h-[58px] rounded-full bg-primary px-6 text-[15px] font-medium text-white hover:bg-primary/90">
             <Link href="/download">Download</Link>
           </Button>
         </div>

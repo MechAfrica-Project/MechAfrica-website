@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { founder, partners } from "@/content/site-config";
 import { getHeadlineCounts } from "@/lib/metrics";
@@ -61,6 +62,7 @@ export async function PartnersStrip() {
             ))}
           </div>
         </StaggerReveal>
+        <p className="mt-8 text-center text-sm text-primary/75">Our network is growing to include produce buyers and equipment suppliers. <Link href="/partners" className="font-semibold underline underline-offset-4">Explore our partnerships →</Link></p>
       </Container>
     </section>
   );

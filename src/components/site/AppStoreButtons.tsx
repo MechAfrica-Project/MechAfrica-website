@@ -34,6 +34,9 @@ export function AppStoreButtons({
   appStoreHref: string;
   className?: string;
 }) {
+  if ([playStoreHref, appStoreHref].every(href => href.startsWith("https://example.com/"))) {
+    return <a href="mailto:hello@mechafrica.com?subject=MechAfrica%20app%20access" className={cn("inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4", className)}>Ask about app access →</a>;
+  }
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
       <StoreButton href={playStoreHref} store="Google Play" />
