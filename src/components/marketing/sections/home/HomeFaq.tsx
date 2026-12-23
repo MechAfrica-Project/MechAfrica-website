@@ -8,10 +8,11 @@ import { Container } from "@/components/site/Container";
 import { cn } from "@/lib/utils";
 
 const faqItems = [
+  { question: "How does Markets work?", answer: "Farmers share produce for sale; providers request equipment quotes. MechAfrica sales agents verify details and coordinate with buyers or suppliers. Access is rolling out in phases." },
   {
     question: "What is MechAfrica and who is it for?",
     answer:
-      "MechAfrica is a digital agricultural services platform for farmers, service providers, and field teams. Farmers can request services such as ploughing, harrowing, planting, spraying, fertilization, harvesting, threshing, bagging, drone support, and transportation, while providers manage requests and coordinate delivery.",
+      "MechAfrica connects farmers with farm services. Markets helps farmers sell produce and service providers source equipment, supported by sales agents.",
   },
   {
     question: "Can farmers use MechAfrica without internet?",

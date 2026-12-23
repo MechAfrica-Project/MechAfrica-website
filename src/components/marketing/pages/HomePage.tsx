@@ -8,12 +8,15 @@ import { AppShowcase } from "@/components/marketing/sections/home/AppShowcase";
 import { FieldStories } from "@/components/marketing/sections/home/FieldStories";
 import { HomeFaq } from "@/components/marketing/sections/home/HomeFaq";
 
+import { MarketsTeaser } from "@/components/marketing/MarketsTeaser";
+
 export function HomePage() {
   return (
     <>
       <HomeHero />
       <WhatWeDo />
       <PartnersStrip />
+      <MarketsTeaser />
       <AvailableServices />
       <FocusCrops />
       <AppShowcase />

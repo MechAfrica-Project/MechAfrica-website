@@ -14,7 +14,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type DownloadBanner =
   | { type: "qr"; androidUrl: string; iosUrl: string }
-  | { type: "cta"; href: string; label: string };
+  | { type: "cta"; href: string; label: string; heading?: string };
 
 export function SolutionAppSection({
   heading,
@@ -38,6 +38,9 @@ export function SolutionAppSection({
   banner: DownloadBanner;
 }) {
   const reduceMotion = useReducedMotion();
+  const displayBanner: DownloadBanner = banner.type === "qr" && [banner.androidUrl, banner.iosUrl].some(url => url.startsWith("https://example.com/"))
+    ? { type: "cta", heading: "Let’s get you connected", label: "Ask about app access", href: "mailto:hello@mechafrica.com?subject=MechAfrica%20app%20access" }
+    : banner;
 
   return (
     <section className="relative overflow-hidden bg-white">
@@ -96,7 +99,7 @@ export function SolutionAppSection({
           style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 86%)" }}
         />
 
-        {banner.type === "qr" ? (
+        {displayBanner.type === "qr" ? (
           <motion.div
             className="relative z-10 flex h-full flex-col items-start justify-center gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-16"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -110,7 +113,7 @@ export function SolutionAppSection({
             <div className="flex gap-4 sm:gap-6">
               <div className="text-center">
                 <div className="rounded-lg bg-white p-1.5 sm:p-2">
-                  <QRCode value={banner.androidUrl} size={64} className="h-auto w-[64px] sm:w-[80px] md:w-[96px]" />
+                  <QRCode value={displayBanner.androidUrl} size={64} className="h-auto w-[64px] sm:w-[80px] md:w-[96px]" />
                 </div>
                 <p className="mt-2 text-[10px] font-bold text-white sm:text-xs md:text-sm">
                   Android Version
@@ -118,7 +121,7 @@ export function SolutionAppSection({
               </div>
               <div className="text-center">
                 <div className="rounded-lg bg-white p-1.5 sm:p-2">
-                  <QRCode value={banner.iosUrl} size={64} className="h-auto w-[64px] sm:w-[80px] md:w-[96px]" />
+                  <QRCode value={displayBanner.iosUrl} size={64} className="h-auto w-[64px] sm:w-[80px] md:w-[96px]" />
                 </div>
                 <p className="mt-2 text-[10px] font-bold text-white sm:text-xs md:text-sm">
                   iOS Version
@@ -135,10 +138,10 @@ export function SolutionAppSection({
             transition={{ duration: 0.8, ease: EASE }}
           >
             <h3 className="font-serif text-xl font-bold text-white sm:text-2xl md:text-3xl">
-              Coming soon
+              {displayBanner.heading ?? "Get started"}
             </h3>
             <Button asChild className="h-10 rounded-full bg-white px-6 text-sm font-semibold text-primary hover:bg-white/90 sm:h-12 sm:px-8">
-              <Link href={banner.href}>{banner.label}</Link>
+              <a href={displayBanner.href}>{displayBanner.label}</a>
             </Button>
           </motion.div>
         )}

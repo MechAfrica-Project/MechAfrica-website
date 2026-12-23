@@ -27,7 +27,7 @@ export default async function AboutPage() {
         heroImage={IMAGES.marketing.onboarding}
         heroAlt="Field onboarding and support in a farming community"
         heading="Building agricultural service infrastructure that works in the real world"
-        description="MechAfrica is a coordinated agricultural services network in Ghana. We connect farmers, service providers, and field agents through apps and USSD — so services can be requested, scheduled, delivered, and tracked with clear updates."
+        description="MechAfrica connects farmers to services in Ghana. Markets adds produce sales and equipment sourcing, supported by appointed sales agents."
       />
 
       <section className="bg-white py-12 sm:py-16 md:py-20">
@@ -133,7 +133,7 @@ export default async function AboutPage() {
         <Container>
           <div className="mx-auto max-w-xl text-center">
             <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
-              Three roles. One network.
+              More connections. One network.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
               A coordinated approach to requesting, delivering, and supporting farm services.
@@ -159,7 +159,7 @@ export default async function AboutPage() {
               {
                 title: "Agents",
                 description:
-                  "Support onboarding, coordination, and issue resolution (coming soon).",
+                  "Field agents support services. Sales agents coordinate produce sales and equipment sourcing.",
                 href: "/solutions/agents",
                 image: IMAGES.marketing.agents,
                 imageAlt: "Field agent coordinating with farmers in a rural community",
@@ -221,7 +221,7 @@ export default async function AboutPage() {
                   "USSD gives farmers access without a smartphone.",
                   "Offline-first workflows support work when the network drops.",
                   "Status updates reduce confusion and missed windows.",
-                  "Agents support onboarding and follow-ups (planned).",
+                  "Field agents support services; sales agents support Markets.",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <span className="mt-1.5 size-1.5 rounded-full bg-primary" aria-hidden="true" />
@@ -299,8 +299,8 @@ export default async function AboutPage() {
 
       <TiltedCallout
         heading="What’s next"
-        description="We’re expanding operational support for field teams, deepening provider workflows, and continuing our focus on inclusive access through USSD and offline-first design."
-        primaryCta={{ label: "Contact us", href: "/contact" }}
+        description="Markets is opening new routes for produce sales and equipment sourcing. Explore the first two journeys."
+        primaryCta={{ label: "Explore Markets", href: "/markets" }}
         secondaryCta={{ label: "See impact themes", href: "/impact" }}
       />
     </>

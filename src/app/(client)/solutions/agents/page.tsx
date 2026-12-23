@@ -7,13 +7,13 @@ import { SolutionAppSection } from "@/components/marketing/SolutionAppSection";
 export const metadata: Metadata = {
   title: "For Agents | MechAfrica",
   description:
-    "The MechAfrica Agents App (planned release) supports onboarding and field coordination across farmers and service providers.",
+    "Field agents coordinate services. MechAfrica-appointed sales agents support produce sales and equipment sourcing through Markets.",
 };
 
 export default function AgentsPage() {
   return (
     <SolutionAppSection
-      heading="Agents App"
+      heading="Field agents & sales agents"
       heroImage={IMAGES.marketing.agents}
       heroAlt="Field agent coordinating with farmers"
       phoneImage={IMAGES.marketing.agentApp}
@@ -21,15 +21,16 @@ export default function AgentsPage() {
       phoneWidth={975}
       phoneHeight={975}
       paragraphs={[
-        "MechAfrica equips field agents with a coordination toolkit designed to support onboarding, communication, and issue resolution across the farmer and provider network.",
-        "Agents help new farmers and service providers get started — completing profiles, explaining how requests and USSD access work, and ensuring each community has a reliable point of contact on the ground.",
-        "Through structured checklists and real-time notifications, agents track onboarding progress, follow up on pending requests, and route issues to the right team so nothing falls through the cracks.",
-        "Built for low-connectivity environments, the Agents App keeps field teams productive and informed, strengthening service delivery across every district MechAfrica reaches.",
+        "Two roles. One connected network. Field agents help farmers and providers with onboarding, service coordination and follow-ups.",
+        "Sales agents focus on Markets: verifying produce requests, coordinating buyer offers, and helping service providers source equipment.",
+        "MechAfrica appoints and onboards sales agents. Accounts are managed by our team, with access matched to each role.",
+        "Sales agents coordinate the commercial process. Service delivery and field supervision remain with the teams responsible for those jobs.",
       ]}
       banner={{
         type: "cta",
-        href: siteConfig.appLinks.agents.waitlist,
-        label: "Join waitlist",
+        href: siteConfig.appLinks.agents.contact,
+        label: "Ask about agent access",
+        heading: "Appointed by MechAfrica",
       }}
     />
   );

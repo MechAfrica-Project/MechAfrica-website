@@ -5,6 +5,8 @@ import { siteConfig } from "@/content/site-config";
 const routes = [
   "/",
   "/about",
+  "/markets",
+  "/partners",
   "/how-it-works",
   "/solutions/farmers",
   "/solutions/service-providers",

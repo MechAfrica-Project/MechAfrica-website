@@ -19,6 +19,7 @@ const comfortaa = Comfortaa({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,

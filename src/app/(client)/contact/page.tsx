@@ -79,10 +79,9 @@ export default async function ContactPage({
               </div>
 
               <div className="mt-6 rounded-3xl border bg-card p-6 shadow-sm">
-                <div className="text-sm font-semibold text-foreground">Agents App waitlist</div>
+                <div className="text-sm font-semibold text-foreground">Agent access</div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  The Agents App is planned for a future release. Use the form and choose “Agents waitlist”, or visit
-                  the Agents page for details.
+                  MechAfrica appoints sales agents and manages their accounts. Learn how field agents and sales agents support the network.
                 </p>
                 <div className="mt-4">
                   <Link className="text-sm font-semibold underline underline-offset-4" href="/solutions/agents">

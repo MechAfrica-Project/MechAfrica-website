@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const nodes = {
-  farmers: { title: "Farmers", subtitle: "Request • Track • Complete", meta: "App or USSD" },
-  providers: { title: "Providers", subtitle: "Accept • Assign • Deliver", meta: "Provider App" },
+  farmers: { title: "Farmers", subtitle: "Services • Produce sales", meta: "App or USSD" },
+  providers: { title: "Providers", subtitle: "Deliver services • Source equipment", meta: "Provider App" },
   platform: {
     title: "MechAfrica Platform",
     subtitle: "Routing • Status updates • Coordination",
@@ -13,8 +13,8 @@ const nodes = {
   },
   agents: {
     title: "Agents",
-    subtitle: "Onboard • Support • Coordinate",
-    meta: "Agents App (planned release)",
+    subtitle: "Field support • Market coordination",
+    meta: "Field agents + appointed sales agents",
   },
 } as const;
 
@@ -125,7 +125,7 @@ export function EcosystemDiagram({ className }: { className?: string }) {
           meta={nodes.agents.meta}
           icon={<Users className="size-5" aria-hidden="true" />}
           tone="accent"
-          badge="Coming soon"
+          badge="Managed access"
         />
       </div>
 
@@ -170,7 +170,7 @@ export function EcosystemDiagram({ className }: { className?: string }) {
             meta={nodes.agents.meta}
             icon={<Users className="size-5" aria-hidden="true" />}
             tone="accent"
-            badge="Coming soon"
+            badge="Managed access"
             className="w-full"
           />
         </div>

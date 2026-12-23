@@ -92,10 +92,8 @@ export function HomeHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: EASE, delay: 0.5 }}
           >
-            MechAfrica connects farmers struggling to find timely, reliable
-            services to Providers who struggle with visibility and coordination
-            — via <strong className="font-bold">mobile apps</strong> and{" "}
-            <strong className="font-bold">USSD</strong>.
+            Farm services. Produce buyers. Your next machine.
+            Grow with MechAfrica — through services and Markets.
           </motion.p>
         </motion.div>
       </div>

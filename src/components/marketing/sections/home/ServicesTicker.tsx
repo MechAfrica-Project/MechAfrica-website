@@ -8,6 +8,7 @@ const items = [
   "Spraying",
   "Fertilization",
   "Drone services",
+  "Markets",
   "Harvesting",
   "Threshing",
   "Bagging",

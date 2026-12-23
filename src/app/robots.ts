@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        ...(process.env.VERCEL_ENV === "preview" ? { disallow: "/" } : { allow: "/" }),
       },
     ],
     sitemap: new URL("/sitemap.xml", siteConfig.url).toString(),

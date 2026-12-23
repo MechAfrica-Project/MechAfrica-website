@@ -47,12 +47,10 @@ export function WhatWeDo() {
 
         <FadeIn className="relative z-20 ml-[12%] max-w-[260px] max-[480px]:max-w-[240px] md:ml-0 md:max-w-[500px]">
           <h2 className="font-serif text-[21px] font-bold leading-tight md:text-[30px] lg:text-[36px]">
-            What MechAfrica does?
+            More possibilities for agriculture.
           </h2>
           <p className="mt-3 max-w-[260px] text-[11px] font-medium leading-[1.5] text-white/86 max-[480px]:max-w-[230px] md:mt-4 md:max-w-[470px] md:text-[15px] lg:mt-5 lg:text-[17px]">
-            MechAfrica reduces friction across the service chain — so farmers
-            can plan and providers can deliver, even with unreliable
-            connectivity.
+            Find farm services, connect produce to buyers, and source equipment — with people to help at every step.
           </p>
           <Button
             asChild
@@ -79,15 +77,15 @@ export function WhatWeDo() {
               />
             </div>
             <p className="mt-2 text-[9px] font-medium leading-[1.35] text-white/90 max-[480px]:text-[8px] md:mt-5 md:text-[15px] lg:text-[17px]">
-              Farmers struggle to find timely, reliable services
+              Farm services and a route to produce buyers
             </p>
           </article>
 
           <article className="rounded-[12px] bg-[#a7ec33] p-2 text-center text-primary shadow-[0_12px_28px_rgba(0,0,0,0.14)] max-[480px]:p-1.5 md:rounded-[24px] md:p-5 lg:p-6">
             <h3 className="text-[8.5px] font-bold leading-[1.35] md:text-[15px] lg:text-[17px]">
-              We connect Farmers
+              Services. Markets.
               <br />
-              to Service Providers
+              One connected network.
             </h3>
             <div className="mt-3 flex h-[44px] items-center justify-center rounded-[9px] bg-white max-[480px]:mt-2.5 max-[480px]:h-[36px] md:mt-6 md:h-[112px] md:rounded-[20px] lg:h-[128px]">
               <Image
@@ -111,7 +109,7 @@ export function WhatWeDo() {
               />
             </div>
             <p className="mt-2 text-center text-[9px] font-medium leading-[1.35] text-white/90 max-[480px]:text-[8px] md:mt-5 md:text-[15px] lg:text-[17px]">
-              Providers struggle with visibility and coordination
+              Manage service requests and source equipment
             </p>
           </article>
         </StaggerReveal>
