@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { navItems, siteConfig } from "@/content/site-config";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { FestiveGarland } from "@/components/festive/FestiveSeason";
 import { Logo } from "@/components/site/Logo";
 import { UssdButton } from "@/components/site/UssdButton";
 
@@ -220,6 +221,7 @@ export function Navbar() {
 
         <MobileNav />
       </div>
+      <FestiveGarland />
     </header>
   );
 }

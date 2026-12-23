@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+import { FestiveTractorLights } from "@/components/festive/FestiveSeason";
 import { IMAGES } from "@/lib/images";
 
 const MotionImage = motion.create(Image);
@@ -13,6 +14,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
   const sectionRef = React.useRef<HTMLElement>(null);
+  const [tractorLoaded, setTractorLoaded] = React.useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -53,18 +55,24 @@ export function HomeHero() {
       />
 
       <div className="relative mx-auto h-full max-w-[570px] md:max-w-[1512px]">
-        <MotionImage
-          src={IMAGES.marketing.homeTractor}
-          alt="Orange tractor"
-          width={790}
-          height={659}
-          priority
+        <motion.div
           className="absolute left-[5px] top-[100px] md:top-27 lg:top-22 z-10 w-55 md:w-95 lg:w-140 xl:"
           initial={reduceMotion ? false : { opacity: 0, x: -110 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1.1, ease: EASE, delay: 0.15 }}
           style={reduceMotion ? undefined : { y: tractorY }}
-        />
+        >
+          <Image
+            src={IMAGES.marketing.homeTractor}
+            alt="Orange tractor"
+            width={790}
+            height={659}
+            priority
+            className="h-auto w-full"
+            onLoad={() => setTractorLoaded(true)}
+          />
+          {tractorLoaded && <FestiveTractorLights />}
+        </motion.div>
 
         <motion.div
           className="absolute right-[55px] top-[115px] z-20 max-w-[205px] text-primary max-[480px]:right-[18px] max-[480px]:top-[130px] max-[480px]:max-w-[145px] max-[360px]:right-[14px] max-[360px]:max-w-[130px] md:right-[8%] md:top-[170px] md:max-w-[340px] lg:right-[11%] lg:top-[180px] lg:max-w-[390px] xl:right-[12.5%]"
