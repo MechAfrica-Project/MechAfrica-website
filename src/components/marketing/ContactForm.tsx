@@ -5,40 +5,41 @@ import Link from "next/link";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
 import { siteConfig } from "@/content/site-config";
+import {
+  CONTACT_TRAP_FIELD,
+  contactLimits,
+  contactMailto,
+  contactTopics,
+  type ContactTopic,
+} from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type Topic = "partnership" | "support" | "app_help" | "general" | "agents";
-
-const topicOptions: { value: Topic; label: string; description: string }[] = [
-  { value: "partnership", label: "Partnership inquiry", description: "Pilots, districts, institutions, integration" },
-  { value: "support", label: "Support inquiry", description: "Help using MechAfrica or resolving an issue" },
-  { value: "app_help", label: "App / help inquiry", description: "Downloads, access methods, troubleshooting" },
-  { value: "agents", label: "Agents waitlist", description: "Learn about Agents App pilots and rollout" },
-  { value: "general", label: "General inquiry", description: "Anything else" },
-];
-
 export function ContactForm({
   defaultTopic = "general",
   className,
 }: {
-  defaultTopic?: Topic;
+  defaultTopic?: ContactTopic;
   className?: string;
 }) {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = React.useState<string | null>(null);
-  const [topic, setTopic] = React.useState<Topic>(defaultTopic);
+  /** Set when delivery failed on our side: the same message, ready to email. */
+  const [mailto, setMailto] = React.useState<string | null>(null);
+  const [topic, setTopic] = React.useState<ContactTopic>(defaultTopic);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
     setError(null);
+    setMailto(null);
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
+    const payload = Object.fromEntries(formData.entries()) as Record<string, string>;
+    const offerEmail = () => setMailto(contactMailto(siteConfig.contact.email, payload));
 
     try {
       const res = await fetch("/api/contact", {
@@ -49,15 +50,19 @@ export function ContactForm({
 
       if (!res.ok) {
         const json = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(json?.error || "Something went wrong. Please try again.");
+        setStatus("error");
+        setError(json?.error || "There was a problem on our side.");
+        if (res.status !== 400) offerEmail();
+        return;
       }
 
       setStatus("success");
       form.reset();
       setTopic(defaultTopic);
-    } catch (e) {
+    } catch {
       setStatus("error");
-      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setError("We couldn’t reach MechAfrica. Check your connection and try again.");
+      offerEmail();
     }
   }
 
@@ -69,25 +74,53 @@ export function ContactForm({
             <label className="text-sm font-semibold text-foreground" htmlFor="name">
               Full name
             </label>
-            <Input id="name" name="name" required placeholder="Your name" />
+            <Input
+              id="name"
+              name="name"
+              required
+              maxLength={contactLimits.name}
+              autoComplete="name"
+              placeholder="Your name"
+            />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-semibold text-foreground" htmlFor="email">
               Email
             </label>
-            <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxLength={contactLimits.email}
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-semibold text-foreground" htmlFor="phone">
               Phone (optional)
             </label>
-            <Input id="phone" name="phone" placeholder="+233 ..." />
+            <Input
+              id="phone"
+              name="phone"
+              type="tel"
+              maxLength={contactLimits.phone}
+              autoComplete="tel"
+              placeholder="+233 ..."
+            />
           </div>
           <div className="space-y-2">
             <label className="text-sm font-semibold text-foreground" htmlFor="organization">
               Organization (optional)
             </label>
-            <Input id="organization" name="organization" placeholder="Company / institution" />
+            <Input
+              id="organization"
+              name="organization"
+              maxLength={contactLimits.organization}
+              autoComplete="organization"
+              placeholder="Company / institution"
+            />
           </div>
         </div>
 
@@ -100,17 +133,17 @@ export function ContactForm({
             name="topic"
             required
             value={topic}
-            onChange={(e) => setTopic(e.target.value as Topic)}
+            onChange={(e) => setTopic(e.target.value as ContactTopic)}
             className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
           >
-            {topicOptions.map((o) => (
+            {contactTopics.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
           </select>
           <div className="text-xs text-muted-foreground">
-            {topicOptions.find((o) => o.value === topic)?.description}
+            {contactTopics.find((o) => o.value === topic)?.description}
           </div>
         </div>
 
@@ -118,10 +151,19 @@ export function ContactForm({
           <label className="text-sm font-semibold text-foreground" htmlFor="message">
             Message
           </label>
-          <Textarea id="message" name="message" required placeholder="How can we help?" />
+          <Textarea
+            id="message"
+            name="message"
+            required
+            maxLength={contactLimits.message}
+            placeholder="How can we help?"
+          />
         </div>
 
-        <input type="hidden" name="source" value="public-website" />
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label htmlFor={CONTACT_TRAP_FIELD}>Leave this field empty</label>
+          <input id={CONTACT_TRAP_FIELD} name={CONTACT_TRAP_FIELD} tabIndex={-1} autoComplete="off" />
+        </div>
 
         <div className="flex flex-wrap items-center gap-2 pt-2">
           <Button
@@ -139,24 +181,32 @@ export function ContactForm({
             )}
           </Button>
 
-          {status === "success" ? (
-            <div className="inline-flex items-center gap-2 text-sm text-foreground">
-              <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
-              Message received. We’ll get back to you soon.
-            </div>
-          ) : null}
+          <div role="status">
+            {status === "success" ? (
+              <div className="inline-flex items-center gap-2 text-sm text-foreground">
+                <CheckCircle2 className="size-4 text-primary" aria-hidden="true" />
+                Message sent. We’ll reply by email.
+              </div>
+            ) : null}
+          </div>
         </div>
 
         {status === "error" ? (
-          <div className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-foreground">
-            <div className="font-semibold">Couldn’t send message</div>
-            <div className="mt-1 text-muted-foreground">
-              {error || "Please try again. If the issue continues, email us at "}
-              <a className="underline underline-offset-4" href={`mailto:${siteConfig.contact.email}`}>
-                {siteConfig.contact.email}
-              </a>
-              .
-            </div>
+          <div
+            role="alert"
+            className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-foreground"
+          >
+            <div className="font-semibold">Message not sent</div>
+            <p className="mt-1 text-muted-foreground">{error}</p>
+            {mailto ? (
+              <p className="mt-2 text-muted-foreground">
+                What you wrote is still here.{" "}
+                <a className="font-semibold text-foreground underline underline-offset-4" href={mailto}>
+                  Send it from your email app
+                </a>{" "}
+                or write to {siteConfig.contact.email}.
+              </p>
+            ) : null}
           </div>
         ) : null}
 
