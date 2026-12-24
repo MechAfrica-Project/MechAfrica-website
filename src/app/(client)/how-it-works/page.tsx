@@ -71,8 +71,8 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         heroImage={IMAGES.marketing.tractorField}
-        heroAlt="Tractor preparing a field at sunrise"
-        heroPosition="50% 42%"
+        heroAlt="Tractor pulling a disc harrow across a field"
+        heroPosition="50% 46%"
         className="pb-[calc(6vw+345px)] md:pb-[calc(6vw+4rem)] lg:pb-[calc(6vw+6rem)]"
         figure={
           <Cutout
