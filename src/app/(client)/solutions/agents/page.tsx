@@ -16,6 +16,7 @@ export default function AgentsPage() {
       heading="Field agents & sales agents"
       heroImage={IMAGES.marketing.agents}
       heroAlt="Field agent coordinating with farmers"
+      heroPosition="50% 12%"
       phoneImage={IMAGES.marketing.agentApp}
       phoneAlt="MechAfrica app splash screen"
       phoneWidth={975}

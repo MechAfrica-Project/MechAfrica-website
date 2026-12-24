@@ -6,6 +6,7 @@ import Link from "next/link";
 import QRCode from "react-qr-code";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { SlantedBand } from "@/components/marketing/SlantedBand";
 import { Button } from "@/components/ui/button";
 
 const MotionImage = motion.create(Image);
@@ -21,6 +22,7 @@ export function SolutionAppSection({
   paragraphs,
   heroImage,
   heroAlt,
+  heroPosition = "50% 50%",
   phoneImage,
   phoneAlt,
   phoneWidth,
@@ -31,6 +33,8 @@ export function SolutionAppSection({
   paragraphs: React.ReactNode[];
   heroImage: StaticImageData;
   heroAlt: string;
+  /** CSS object-position, for photos whose subject is not in the middle. */
+  heroPosition?: string;
   phoneImage: StaticImageData;
   phoneAlt: string;
   phoneWidth: number;
@@ -44,21 +48,33 @@ export function SolutionAppSection({
 
   return (
     <section className="relative overflow-hidden bg-white">
-      <div className="relative h-[150px] w-full overflow-hidden sm:h-[220px] md:h-[320px] lg:h-[420px]">
-        <MotionImage
-          src={heroImage}
-          alt={heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-          initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, ease: EASE }}
+      {/* The photo and the lime line under it both slope up to the right, behind the phone. */}
+      <div className="relative h-[calc(150px+6vw)] w-full sm:h-[calc(220px+6vw)] md:h-[calc(320px+6vw)] lg:h-[calc(400px+6vw)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#a7ec33]"
+          style={{ clipPath: "polygon(0 calc(100% - 2vw), 100% calc(100% - 9vw), 100% calc(100% - 4vw), 0 100%)" }}
         />
+        <div
+          className="absolute inset-0 overflow-hidden"
+          style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8vw), 0 calc(100% - 1vw))" }}
+        >
+          <MotionImage
+            src={heroImage}
+            alt={heroAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: heroPosition }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, ease: EASE }}
+          />
+        </div>
       </div>
 
-      <div className="px-5 pb-10 pt-2 sm:px-8 md:px-10 lg:px-16">
+      <div className="px-5 pb-10 pt-4 sm:px-8 md:px-10 md:pt-6 lg:px-16">
         <div className="grid gap-2 lg:grid-cols-12 lg:items-start lg:gap-10">
           <motion.div
             className="order-2 lg:order-1 lg:col-span-7"
@@ -78,30 +94,31 @@ export function SolutionAppSection({
           </motion.div>
 
           <div className="order-1 flex justify-end lg:order-2 lg:col-span-5 lg:justify-center">
-            <MotionImage
-              src={phoneImage}
-              alt={phoneAlt}
-              width={phoneWidth}
-              height={phoneHeight}
-              className="-mt-[100px] w-[145px] object-contain drop-shadow-2xl sm:-mt-[175px] sm:w-[230px] md:-mt-[230px] md:w-[300px] lg:-mt-[320px] lg:w-[400px] xl:-mt-[360px] xl:w-[450px]"
+            <motion.div
+              className="-mt-[calc(100px+3vw)] w-[145px] sm:-mt-[calc(175px+3vw)] sm:w-[230px] md:-mt-[calc(230px+3vw)] md:w-[300px] lg:-mt-[calc(320px+3vw)] lg:w-[400px] xl:-mt-[calc(360px+3vw)] xl:w-[450px]"
               initial={reduceMotion ? false : { opacity: 0, y: 48 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
-            />
+            >
+              <div className="animate-hover-drift">
+                <Image
+                  src={phoneImage}
+                  alt={phoneAlt}
+                  width={phoneWidth}
+                  height={phoneHeight}
+                  priority
+                  className="h-auto w-full object-contain drop-shadow-2xl"
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
 
-      <div className="relative h-[160px] sm:h-[190px] md:h-[230px] lg:h-[260px]">
-        <div className="absolute inset-0 bg-[#a7ec33]" />
-        <div
-          className="absolute inset-0 bg-primary"
-          style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 86%)" }}
-        />
-
+      <SlantedBand>
         {displayBanner.type === "qr" ? (
           <motion.div
-            className="relative z-10 flex h-full flex-col items-start justify-center gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-16"
+            className="flex flex-col items-start gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-16"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -131,7 +148,7 @@ export function SolutionAppSection({
           </motion.div>
         ) : (
           <motion.div
-            className="relative z-10 flex h-full flex-col items-start justify-center gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-16"
+            className="flex flex-col items-start gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 md:px-16"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -145,7 +162,7 @@ export function SolutionAppSection({
             </Button>
           </motion.div>
         )}
-      </div>
+      </SlantedBand>
     </section>
   );
 }
