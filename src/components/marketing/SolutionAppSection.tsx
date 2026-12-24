@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { SlantedBand } from "@/components/marketing/SlantedBand";
 import { SlantedPhoto } from "@/components/marketing/SlantedPhoto";
+import { PHOTO_QUALITY } from "@/components/marketing/styles";
 import { Button } from "@/components/ui/button";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -70,7 +71,7 @@ export function SolutionAppSection({
 
           <div className="order-1 flex justify-end lg:order-2 lg:col-span-5 lg:justify-center">
             <motion.div
-              className="-mt-[calc(100px+3vw)] w-[145px] sm:-mt-[calc(175px+3vw)] sm:w-[230px] md:-mt-[calc(230px+3vw)] md:w-[300px] lg:-mt-[calc(320px+3vw)] lg:w-[400px] xl:-mt-[calc(360px+3vw)] xl:w-[450px]"
+              className="-mt-[calc(100px+3vw)] w-[145px] sm:-mt-[calc(175px+3vw)] sm:w-[230px] md:-mt-[calc(230px+3vw)] md:w-[300px] lg:-mt-[calc(320px+3vw)] lg:w-[360px] xl:-mt-[calc(330px+3vw)] xl:w-[400px]"
               initial={reduceMotion ? false : { opacity: 0, y: 48 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
@@ -81,6 +82,7 @@ export function SolutionAppSection({
                   alt={phoneAlt}
                   width={phoneWidth}
                   height={phoneHeight}
+                  quality={PHOTO_QUALITY}
                   priority
                   className="h-auto w-full object-contain drop-shadow-2xl"
                 />

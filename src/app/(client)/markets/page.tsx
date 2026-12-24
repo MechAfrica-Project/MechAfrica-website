@@ -11,7 +11,7 @@ import { MarketJourney } from "@/components/marketing/MarketJourney";
 import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { SlantedBackground } from "@/components/marketing/SlantedBackground";
 import { SlantedBand } from "@/components/marketing/SlantedBand";
-import { focusRing, greenButton, limeButton } from "@/components/marketing/styles";
+import { focusRing, greenButton, limeButton, PHOTO_QUALITY } from "@/components/marketing/styles";
 
 export const metadata: Metadata = {
   title: "Markets",
@@ -47,7 +47,7 @@ export default function MarketsPage() {
           className="absolute inset-x-0 top-0 h-[148px] md:h-[250px] lg:h-[330px]"
           style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 7vw))" }}
         >
-          <Image src={IMAGES.marketing.marketsField} alt="" fill priority sizes="100vw" className="object-cover object-[50%_35%]" />
+          <Image src={IMAGES.marketing.marketsField} alt="" fill priority sizes="100vw" quality={PHOTO_QUALITY} className="object-cover object-[50%_35%]" />
         </div>
 
         <section className="relative">

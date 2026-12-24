@@ -34,24 +34,24 @@ export default function DownloadPage() {
             <Cutout
               src={IMAGES.marketing.providersApp}
               alt="MechAfrica Provider App on a phone"
-              sizes="(min-width: 1280px) 330px, (min-width: 1024px) 270px, 190px"
+              sizes="(min-width: 1280px) 290px, (min-width: 1024px) 250px, 190px"
               priority
               from={120}
               drift={50}
               rise={14}
               tilt={1}
-              className="absolute bottom-6 right-[6%] w-[185px] drop-shadow-2xl md:bottom-auto md:right-[2%] md:top-[calc(170px+3vw)] md:w-[190px] lg:top-[calc(200px+3vw)] lg:w-[270px] xl:right-[7%] xl:w-[330px]"
+              className="absolute bottom-6 right-[6%] w-[185px] drop-shadow-2xl md:bottom-auto md:right-[2%] md:top-[calc(170px+3vw)] md:w-[190px] lg:top-[calc(200px+3vw)] lg:w-[250px] xl:right-[8%] xl:w-[290px]"
             />
             <Cutout
               src={IMAGES.marketing.farmersApp}
               alt="MechAfrica Farmers App on a phone"
-              sizes="(min-width: 1280px) 370px, (min-width: 1024px) 300px, 210px"
+              sizes="(min-width: 1280px) 330px, (min-width: 1024px) 285px, 210px"
               priority
               from={80}
               drift={26}
               rise={9}
               tilt={-1}
-              className="absolute bottom-16 left-[5%] w-[195px] drop-shadow-2xl md:bottom-auto md:left-auto md:right-[20%] md:top-[calc(90px+3vw)] md:w-[210px] lg:right-[21%] lg:top-[calc(100px+3vw)] lg:w-[300px] xl:right-[25%] xl:w-[370px]"
+              className="absolute bottom-16 left-[5%] w-[195px] drop-shadow-2xl md:bottom-auto md:left-auto md:right-[20%] md:top-[calc(90px+3vw)] md:w-[210px] lg:right-[21%] lg:top-[calc(100px+3vw)] lg:w-[285px] xl:right-[25%] xl:w-[330px]"
             />
           </>
         }
