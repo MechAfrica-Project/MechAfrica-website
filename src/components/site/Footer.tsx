@@ -41,8 +41,8 @@ export async function Footer() {
   return (
     <footer className="bg-white text-foreground">
       <Container className="py-12 pb-6">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
      
       <Image
         src="/assets/pngs/MechAfrica.png"
@@ -80,7 +80,7 @@ export async function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 md:col-span-7 md:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:col-span-7">
             <div className="space-y-3">
               <div className="text-sm font-semibold">Quick links</div>
               <ul className="space-y-2 text-sm text-muted-foreground">

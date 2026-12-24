@@ -15,15 +15,19 @@ import {
 
 import { siteConfig } from "@/content/site-config";
 import { IMAGES } from "@/lib/image";
+import { cn } from "@/lib/utils";
 import { Container } from "@/components/site/Container";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/marketing/PageHero";
 import { TiltedCallout } from "@/components/marketing/TiltedCallout";
 import { EcosystemDiagram } from "@/components/marketing/EcosystemDiagram";
+import { Cutout } from "@/components/marketing/motion/Cutout";
 import { FadeIn } from "@/components/marketing/motion/FadeIn";
 import { StaggerReveal } from "@/components/marketing/motion/StaggerReveal";
 
 import { MarketJourney } from "@/components/marketing/MarketJourney";
+import { SlantedSection } from "@/components/marketing/SlantedSection";
+import { sectionHeading, slantedPhotoBase } from "@/components/marketing/styles";
 
 export const metadata: Metadata = {
   title: "How It Works | MechAfrica",
@@ -66,8 +70,21 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
-        heroImage={IMAGES.marketing.logistics}
-        heroAlt="Service providers loading produce for transport"
+        heroImage={IMAGES.marketing.tractorField}
+        heroAlt="Tractor preparing a field at sunrise"
+        heroPosition="50% 42%"
+        className="pb-[calc(6vw+345px)] md:pb-[calc(6vw+4rem)] lg:pb-[calc(6vw+6rem)]"
+        figure={
+          <Cutout
+            src={IMAGES.marketing.cutoutOperator}
+            alt="Service provider in green overalls checking a job on his phone"
+            sizes="(min-width: 1280px) 460px, (min-width: 1024px) 400px, (min-width: 768px) 300px, 240px"
+            priority
+            from={80}
+            drift={18}
+            className="absolute -bottom-3 left-1/2 w-[240px] -translate-x-1/2 md:left-auto md:right-[4%] md:w-[300px] md:translate-x-0 lg:right-[6%] lg:w-[400px] xl:right-[9%] xl:w-[460px]"
+          />
+        }
         heading="How MechAfrica works"
         description="Request farm services, sell produce or source equipment. Each journey connects you with the right people."
         cta={
@@ -86,13 +103,13 @@ export default function HowItWorksPage() {
         }
       />
 
-      <section className="bg-muted/60 py-12 sm:py-16 md:py-20">
+      <SlantedSection high="right" background="bg-[#f8f7f1]">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               A connected network, not a single app
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               Farmers request services and sell produce. Providers deliver jobs and source equipment. Agents help coordinate the next steps.
             </p>
           </div>
@@ -100,15 +117,15 @@ export default function HowItWorksPage() {
             <EcosystemDiagram />
           </FadeIn>
         </Container>
-      </section>
+      </SlantedSection>
 
-      <section className="bg-white py-12 sm:py-16 md:py-20">
+      <SlantedSection high="left" background="bg-white">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               Clear steps for each audience
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               Each role has a distinct journey — designed to reduce friction and improve
               delivery.
             </p>
@@ -116,7 +133,7 @@ export default function HowItWorksPage() {
 
           <StaggerReveal stagger={0.12} className="mt-10 grid gap-6 lg:grid-cols-3">
             <div id="farmers" className="group overflow-hidden rounded-2xl bg-accent p-6">
-              <div className="relative -mx-6 -mt-6 mb-5 h-36 overflow-hidden sm:h-40">
+              <div className={cn("relative -mx-6 -mt-6 mb-4 h-44 overflow-hidden", slantedPhotoBase)}>
                 <Image
                   src={IMAGES.marketing.farmers}
                   alt="Farmer checking service updates on his phones in the field"
@@ -145,7 +162,7 @@ export default function HowItWorksPage() {
             </div>
 
             <div id="providers" className="group overflow-hidden rounded-2xl bg-accent p-6">
-              <div className="relative -mx-6 -mt-6 mb-5 h-36 overflow-hidden sm:h-40">
+              <div className={cn("relative -mx-6 -mt-6 mb-4 h-44 overflow-hidden", slantedPhotoBase)}>
                 <Image
                   src={IMAGES.marketing.providers}
                   alt="Service provider team observing a tractor at work"
@@ -174,7 +191,7 @@ export default function HowItWorksPage() {
             </div>
 
             <div id="agents" className="group overflow-hidden rounded-2xl bg-accent p-6">
-              <div className="relative -mx-6 -mt-6 mb-5 h-36 overflow-hidden sm:h-40">
+              <div className={cn("relative -mx-6 -mt-6 mb-4 h-44 overflow-hidden", slantedPhotoBase)}>
                 <Image
                   src={IMAGES.marketing.agents}
                   alt="Field agent coordinating with farmers in a rural community"
@@ -208,17 +225,17 @@ export default function HowItWorksPage() {
             </div>
           </StaggerReveal>
         </Container>
-      </section>
+      </SlantedSection>
 
       <MarketJourney />
 
-      <section id="infrastructure" className="bg-muted/60 py-12 sm:py-16 md:py-20">
+      <SlantedSection id="infrastructure" high="left" background="bg-[#f8f7f1]">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               Infrastructure that keeps delivery reliable
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               Apps, USSD, offline-first design, and coordination workflows built for service
               delivery at scale.
             </p>
@@ -238,7 +255,7 @@ export default function HowItWorksPage() {
             ))}
           </StaggerReveal>
         </Container>
-      </section>
+      </SlantedSection>
 
       <TiltedCallout
         heading="Ready to access MechAfrica?"

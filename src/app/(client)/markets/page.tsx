@@ -11,6 +11,7 @@ import { MarketJourney } from "@/components/marketing/MarketJourney";
 import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { SlantedBackground } from "@/components/marketing/SlantedBackground";
 import { SlantedBand } from "@/components/marketing/SlantedBand";
+import { focusRing, greenButton, limeButton } from "@/components/marketing/styles";
 
 export const metadata: Metadata = {
   title: "Markets",
@@ -26,10 +27,6 @@ const faqs = [
   { question: "Does a request confirm a sale or purchase?", answer: "No. A produce request starts verification and buyer matching. An equipment request starts a quote. Price, quantity, availability and transaction terms must be agreed before proceeding." },
   { question: "How do I access Markets?", answer: "Markets is being introduced through the Farmer and Service Provider apps. Contact the team to check access in your area. USSD support for Markets has not yet been announced." },
 ];
-
-const focusRing = "outline-none focus-visible:outline-2 focus-visible:outline-offset-4";
-const limeButton = `inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#a7ec33] px-6 text-sm font-semibold text-primary transition-colors hover:bg-[#b8f24e] ${focusRing} focus-visible:outline-white`;
-const greenButton = `inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-[#004c33] ${focusRing} focus-visible:outline-primary`;
 
 function Checklist({ items, className }: { items: string[]; className?: string }) {
   return (
