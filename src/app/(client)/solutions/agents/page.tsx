@@ -18,7 +18,7 @@ export default function AgentsPage() {
       heroAlt="Field agent coordinating with farmers"
       heroPosition="50% 12%"
       phoneImage={IMAGES.marketing.agentApp}
-      phoneAlt="MechAfrica app splash screen"
+      phoneAlt="MechAfrica Agents App on a phone"
       phoneWidth={975}
       phoneHeight={975}
       paragraphs={[

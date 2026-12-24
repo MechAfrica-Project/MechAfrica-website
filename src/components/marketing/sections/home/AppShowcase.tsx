@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { PHOTO_QUALITY } from "@/components/marketing/styles";
 import { IMAGES } from "@/lib/images";
 import { Container } from "@/components/site/Container";
 import { Button } from "@/components/ui/button";
@@ -51,6 +52,7 @@ export function AppShowcase() {
               alt="Farmers App"
               width={437}
               height={571}
+              quality={PHOTO_QUALITY}
               className="h-[100px] w-auto translate-y-[14%] object-contain sm:h-[150px] md:h-[210px] lg:h-[290px] xl:h-[350px]"
             />
           </div>
@@ -60,6 +62,7 @@ export function AppShowcase() {
               alt="MechAfrica App"
               width={975}
               height={975}
+              quality={PHOTO_QUALITY}
               priority
               className="h-[115px] w-auto object-contain sm:h-[175px] md:h-[240px] lg:h-[335px] xl:h-[405px]"
             />
@@ -70,6 +73,7 @@ export function AppShowcase() {
               alt="Providers App"
               width={447}
               height={558}
+              quality={PHOTO_QUALITY}
               className="h-[100px] w-auto translate-y-[8%] object-contain sm:h-[150px] md:h-[210px] lg:h-[290px] xl:h-[350px]"
             />
           </div>

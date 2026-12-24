@@ -15,9 +15,9 @@ import cutoutFieldAgent from "../../public/images/marketing/cutouts/field-agent.
 import cutoutOperator from "../../public/images/marketing/cutouts/operator.webp";
 import cutoutPartners from "../../public/images/marketing/cutouts/partners-crate.webp";
 import cutoutUssdPhone from "../../public/images/marketing/cutouts/ussd-phone.webp";
-import tractorField from "../../public/images/marketing/tractor-field.webp";
+import tractorField from "../../public/images/marketing/tractor-harrow.webp";
 import drone from "../../public/images/marketing/drone.png";
-import farmersApp from "../../public/images/marketing/apps/farmers-app.webp";
+import farmersApp from "../../public/images/marketing/apps/farmers-phone.webp";
 import farmField from "../../public/images/marketing/farmField.png";
 import harvesting from "../../public/images/marketing/harvesting.png";
 import homeFarmer from "../../public/images/marketing/homeFarmer.png";
@@ -27,17 +27,17 @@ import marketsDrone from "../../public/images/marketing/markets/sprayer-drone.we
 import marketsFarmer from "../../public/images/marketing/markets/farmer-maize.webp";
 import marketsField from "../../public/images/marketing/markets/maize-field.webp";
 import marketsTractor from "../../public/images/marketing/markets/tractor.webp";
-import mechAppHomeScreen from "../../public/images/marketing/mechAppHomeScreen.png";
+import mechAppHomeScreen from "../../public/images/marketing/apps/welcome-phone.webp";
 import planting from "../../public/images/marketing/planting.png";
 import ploughing from "../../public/images/marketing/ploughing.png";
-import providersApp from "../../public/images/marketing/apps/providers-app.webp";
+import providersApp from "../../public/images/marketing/apps/providers-phone.webp";
 import ripping from "../../public/images/marketing/ripping.png";
 import serviceProviderFactory from "../../public/images/marketing/serviceProviderFactory.png";
 import spraying from "../../public/images/marketing/spraying.png";
 import stories from "../../public/images/marketing/stories.png";
 import threshing from "../../public/images/marketing/threshing.png";
 import transportation from "../../public/images/marketing/transportation.png";
-import agentApp from "../../public/images/marketing/apps/agents-app.webp";
+import agentApp from "../../public/images/marketing/apps/agents-phone.webp";
 
 export type MarketingImageKey =
   | "homeHero"
