@@ -45,11 +45,11 @@ export default async function ContactPage({
           <Cutout
             src={IMAGES.marketing.cutoutFieldAgent}
             alt="MechAfrica field agent talking a request through, phone in hand"
-            sizes="(min-width: 1280px) 460px, (min-width: 1024px) 400px, (min-width: 768px) 230px, 180px"
+            sizes="(min-width: 1280px) 420px, (min-width: 1024px) 375px, (min-width: 768px) 230px, 180px"
             priority
             from={70}
             drift={16}
-            className="absolute right-2 top-11 w-[172px] sm:right-8 md:right-12 md:top-12 md:w-[230px] lg:-bottom-3 lg:right-4 lg:top-auto lg:w-[400px] xl:right-12 xl:w-[460px]"
+            className="absolute right-2 top-11 w-[172px] sm:right-8 md:right-12 md:top-12 md:w-[230px] lg:-bottom-3 lg:right-4 lg:top-auto lg:w-[375px] xl:right-16 xl:w-[420px]"
           />
           <FadeIn className="relative lg:w-[56%]">
             <h1 className="font-serif text-[36px] font-bold leading-tight tracking-tight text-primary md:text-5xl">Let’s talk</h1>

@@ -179,8 +179,8 @@ export default async function ImpactPage() {
           <StaggerReveal stagger={0.12} className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
               {
-                image: IMAGES.marketing.ploughing,
-                alt: "Tractor ploughing a field",
+                image: IMAGES.marketing.harrowing,
+                alt: "Tractor harrowing a field",
                 label: "Land preparation on time",
               },
               {

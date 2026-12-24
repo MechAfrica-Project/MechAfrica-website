@@ -6,5 +6,8 @@ export const greenButton = `inline-flex min-h-12 w-fit items-center gap-3 rounde
 
 export const sectionHeading = "font-serif text-[28px] font-bold leading-tight md:text-[32px] lg:text-[38px] xl:text-[44px]";
 
+/** Image quality for large cut-outs and page photos. It must be listed in `images.qualities` in next.config.ts. */
+export const PHOTO_QUALITY = 82;
+
 /** Cuts the base of a photo at the top of a card on the same slope as the page. */
 export const slantedPhotoBase = "[clip-path:polygon(0_0,100%_0,100%_calc(100%-1.75rem),0_100%)]";

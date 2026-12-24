@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import type { AppScreenshot } from "@/content/site-config";
 import { cn } from "@/lib/utils";
+import { PHOTO_QUALITY } from "@/components/marketing/styles";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -51,7 +52,7 @@ export function ScreenshotCarousel({
         </div>
       </div>
 
-      <div className="relative h-[400px] lg:h-[520px]">
+      <div className="relative h-[400px] lg:h-[480px]">
         <div aria-hidden="true" className="absolute inset-y-10 -left-4 -right-4 bg-[#a7ec33] [clip-path:polygon(0_3rem,100%_0,100%_60%,0_70%)] sm:-left-6 sm:-right-6 lg:left-0 lg:-right-[50vw]" />
         <div aria-hidden="true" className="absolute inset-y-10 -left-4 -right-4 bg-primary [clip-path:polygon(0_60%,100%_44%,100%_100%,0_calc(100%-3rem))] sm:-left-6 sm:-right-6 lg:left-0 lg:-right-[50vw]" />
         <AnimatePresence mode="wait" initial={false}>
@@ -68,7 +69,8 @@ export function ScreenshotCarousel({
                 src={active.imageSrc}
                 alt={`${active.audience} home screen`}
                 fill
-                sizes="(min-width: 1024px) 520px, 360px"
+                sizes="(min-width: 1024px) 480px, 360px"
+                quality={PHOTO_QUALITY}
                 className="object-contain drop-shadow-2xl"
               />
             </div>

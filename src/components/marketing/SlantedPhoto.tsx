@@ -3,6 +3,8 @@
 import Image, { type StaticImageData } from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { PHOTO_QUALITY } from "@/components/marketing/styles";
+
 const MotionImage = motion.create(Image);
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -37,6 +39,7 @@ export function SlantedPhoto({
           fill
           priority
           sizes="100vw"
+          quality={PHOTO_QUALITY}
           className="object-cover"
           style={{ objectPosition: position }}
           initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}

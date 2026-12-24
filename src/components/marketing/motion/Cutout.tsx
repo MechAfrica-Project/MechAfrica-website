@@ -5,6 +5,7 @@ import Image, { type StaticImageData } from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { PHOTO_QUALITY } from "@/components/marketing/styles";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -56,7 +57,7 @@ export function Cutout({
             className={rise ? "animate-hover-drift" : undefined}
             style={{ "--hover-rise": `${rise}px`, "--hover-tilt": `${tilt}deg` } as React.CSSProperties}
           >
-            <Image src={src} alt={alt} sizes={sizes} priority={priority} className="h-auto w-full" />
+            <Image src={src} alt={alt} sizes={sizes} quality={PHOTO_QUALITY} priority={priority} className="h-auto w-full" />
           </div>
         </motion.div>
       </motion.div>
