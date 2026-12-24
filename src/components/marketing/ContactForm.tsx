@@ -168,8 +168,7 @@ export function ContactForm({
         <div className="flex flex-wrap items-center gap-2 pt-2">
           <Button
             type="submit"
-            variant="secondary"
-            className="h-11 rounded-full px-5"
+            className="h-12 rounded-full px-7"
             disabled={status === "submitting"}
           >
             {status === "submitting" ? (

@@ -367,7 +367,7 @@ export type AppScreenshot = {
   audience: "Farmers App" | "Provider App" | "Agents App";
   title: string;
   description: string;
-  imageSrc?: string;
+  imageSrc: string;
 };
 
 export const downloadScreenshots: AppScreenshot[] = [
@@ -376,20 +376,20 @@ export const downloadScreenshots: AppScreenshot[] = [
     title: "Request services in minutes",
     description:
       "Capture demand clearly (service type, farm details, timing) and receive updates as providers respond.",
-    imageSrc: "/images/screenshots/farmers-01.png",
+    imageSrc: "/images/marketing/farmersApp.png",
   },
   {
     audience: "Provider App",
     title: "Manage jobs and assets",
     description:
       "Accept requests, schedule work, assign equipment and operators, and track active delivery across locations.",
-    imageSrc: "/images/screenshots/providers-01.png",
+    imageSrc: "/images/marketing/ProvidersApp.png",
   },
   {
     audience: "Agents App",
     title: "Field support and Market coordination",
     description:
       "Field agents support services. Appointed sales agents coordinate produce sales and equipment quotes. Access is managed by MechAfrica.",
-    imageSrc: "/images/screenshots/agents-01.png",
+    imageSrc: "/images/marketing/agentsApp.png",
   },
 ];

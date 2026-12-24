@@ -7,9 +7,8 @@ import QRCode from "react-qr-code";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SlantedBand } from "@/components/marketing/SlantedBand";
+import { SlantedPhoto } from "@/components/marketing/SlantedPhoto";
 import { Button } from "@/components/ui/button";
-
-const MotionImage = motion.create(Image);
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -22,7 +21,7 @@ export function SolutionAppSection({
   paragraphs,
   heroImage,
   heroAlt,
-  heroPosition = "50% 50%",
+  heroPosition,
   phoneImage,
   phoneAlt,
   phoneWidth,
@@ -48,31 +47,7 @@ export function SolutionAppSection({
 
   return (
     <section className="relative overflow-hidden bg-white">
-      {/* The photo and the lime line under it both slope up to the right, behind the phone. */}
-      <div className="relative h-[calc(150px+6vw)] w-full sm:h-[calc(220px+6vw)] md:h-[calc(320px+6vw)] lg:h-[calc(400px+6vw)]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#a7ec33]"
-          style={{ clipPath: "polygon(0 calc(100% - 2vw), 100% calc(100% - 9vw), 100% calc(100% - 4vw), 0 100%)" }}
-        />
-        <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8vw), 0 calc(100% - 1vw))" }}
-        >
-          <MotionImage
-            src={heroImage}
-            alt={heroAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: heroPosition }}
-            initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, ease: EASE }}
-          />
-        </div>
-      </div>
+      <SlantedPhoto src={heroImage} alt={heroAlt} position={heroPosition} />
 
       <div className="px-5 pb-10 pt-4 sm:px-8 md:px-10 md:pt-6 lg:px-16">
         <div className="grid gap-2 lg:grid-cols-12 lg:items-start lg:gap-10">

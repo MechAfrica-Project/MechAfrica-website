@@ -11,6 +11,11 @@ import impact from "../../public/images/marketing/impact.png";
 import onboarding from "../../public/images/marketing/onboarding.png";
 import ussd from "../../public/images/marketing/ussd.png";
 import logistics from "../../public/images/marketing/logistics.png";
+import cutoutFieldAgent from "../../public/images/marketing/cutouts/field-agent.webp";
+import cutoutOperator from "../../public/images/marketing/cutouts/operator.webp";
+import cutoutPartners from "../../public/images/marketing/cutouts/partners-crate.webp";
+import cutoutUssdPhone from "../../public/images/marketing/cutouts/ussd-phone.webp";
+import tractorField from "../../public/images/marketing/tractor-field.webp";
 import drone from "../../public/images/marketing/drone.png";
 import farmersApp from "../../public/images/marketing/farmersApp.png";
 import farmField from "../../public/images/marketing/farmField.png";
@@ -46,6 +51,11 @@ export type MarketingImageKey =
   | "onboarding"
   | "ussd"
   | "logistics"
+  | "cutoutFieldAgent"
+  | "cutoutOperator"
+  | "cutoutPartners"
+  | "cutoutUssdPhone"
+  | "tractorField"
   | "drone"
   | "farmersApp"
   | "farmField"
@@ -84,6 +94,11 @@ export const IMAGES: {
     onboarding,
     ussd,
     logistics,
+    cutoutFieldAgent,
+    cutoutOperator,
+    cutoutPartners,
+    cutoutUssdPhone,
+    tractorField,
     drone,
     farmersApp,
     farmField,

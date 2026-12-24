@@ -1,77 +1,73 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { cn } from "@/lib/utils";
 import { Container } from "@/components/site/Container";
-
-const MotionImage = motion.create(Image);
+import { SlantedPhoto } from "@/components/marketing/SlantedPhoto";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function PageHero({
   heroImage,
   heroAlt,
+  heroPosition,
   heading,
   description,
   cta,
+  figure,
+  className,
 }: {
   heroImage: StaticImageData;
   heroAlt: string;
+  /** CSS object-position, for photos whose subject is not in the middle. */
+  heroPosition?: string;
   heading: string;
   description: string;
   cta?: ReactNode;
+  /** Cut-out that hangs over the photo. Position it against the hero, and leave room for it with `className`. */
+  figure?: ReactNode;
+  /** Spacing of the text block. */
+  className?: string;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="relative h-[150px] sm:h-[220px] md:h-[320px] lg:h-[400px] overflow-hidden">
-        <MotionImage
-          src={heroImage}
-          alt={heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-          initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, ease: EASE }}
-        />
-        <div
-          className="absolute inset-0 bg-white"
-          style={{ clipPath: "polygon(0 78%, 100% 60%, 100% 100%, 0 100%)" }}
-        />
-      </div>
+    <section className="relative isolate overflow-hidden bg-white">
+      <SlantedPhoto src={heroImage} alt={heroAlt} position={heroPosition} />
+      {figure}
 
-      <Container className="max-w-[900px] pb-10 pt-6 sm:pb-14 sm:pt-8 md:pb-20 md:pt-10">
-        <motion.h1
-          className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl lg:text-5xl"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-        >
-          {heading}
-        </motion.h1>
-        <motion.p
-          className="mt-3 max-w-[640px] text-[13px] leading-relaxed text-primary/85 sm:mt-4 sm:text-base md:mt-5 md:text-lg"
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
-        >
-          {description}
-        </motion.p>
-        {cta ? (
-          <motion.div
-            className="mt-5 flex flex-wrap gap-2.5 sm:mt-7"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      <Container className={cn("relative pb-[calc(6vw+2.5rem)] pt-5 md:pb-[calc(6vw+3.5rem)] md:pt-4 lg:pt-2", className)}>
+        <div className={figure ? "md:max-w-[52%]" : "max-w-[820px]"}>
+          <motion.h1
+            className="font-serif text-[28px] font-bold leading-[1.15] text-primary md:text-4xl lg:text-5xl"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
           >
-            {cta}
-          </motion.div>
-        ) : null}
+            {heading}
+          </motion.h1>
+          <motion.p
+            className="mt-4 max-w-[640px] text-[15px] leading-relaxed text-primary/85 md:mt-5 lg:text-lg"
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
+          >
+            {description}
+          </motion.p>
+          {cta ? (
+            <motion.div
+              className="mt-6 flex flex-wrap gap-2.5 sm:mt-7"
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
+            >
+              {cta}
+            </motion.div>
+          ) : null}
+        </div>
       </Container>
     </section>
   );

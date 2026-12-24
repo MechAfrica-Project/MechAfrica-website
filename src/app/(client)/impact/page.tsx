@@ -6,10 +6,14 @@ import { CheckCircle2, ShieldCheck, SignalLow, Sprout, Tractor } from "lucide-re
 import { programNote, siteConfig } from "@/content/site-config";
 import { getHeadlineCounts, getImpactMetrics } from "@/lib/metrics";
 import { IMAGES } from "@/lib/image";
+import { cn } from "@/lib/utils";
 import { Container } from "@/components/site/Container";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/marketing/PageHero";
 import { TiltedCallout } from "@/components/marketing/TiltedCallout";
+import { SlantedSection } from "@/components/marketing/SlantedSection";
+import { sectionHeading, slantedPhotoBase } from "@/components/marketing/styles";
+import { Cutout } from "@/components/marketing/motion/Cutout";
 import { CountUpValue } from "@/components/marketing/motion/CountUpValue";
 import { StaggerReveal } from "@/components/marketing/motion/StaggerReveal";
 
@@ -30,6 +34,7 @@ export default async function ImpactPage() {
       <PageHero
         heroImage={IMAGES.marketing.impact}
         heroAlt="Mechanized farm work showing increased efficiency in the field"
+        heroPosition="50% 35%"
         heading="Agricultural services that reach more people — reliably"
         description="MechAfrica strengthens service delivery by connecting demand, supply, and field coordination — with USSD access and offline-first workflows to keep participation inclusive."
         cta={
@@ -48,13 +53,13 @@ export default async function ImpactPage() {
         }
       />
 
-      <section className="bg-muted/60 py-12 sm:py-16 md:py-20">
+      <SlantedSection high="right" background="bg-[#f8f7f1]">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               Efficiency + inclusion, at the service-chain level
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               MechAfrica improves how services are discovered, scheduled, delivered, and
               supported — not just booked.
             </p>
@@ -76,56 +81,68 @@ export default async function ImpactPage() {
             ))}
           </StaggerReveal>
         </Container>
-      </section>
+      </SlantedSection>
 
-      <section className="bg-white py-12 sm:py-16 md:py-20">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
-              Where we are today
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+      {/* The strongest facts on the page: one dark band, with the farmer standing over its top edge. */}
+      <SlantedSection high="left" background="bg-primary" className="text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 -z-10 h-[calc(6vw+150px)] bg-[#00492f] lg:h-[calc(6vw+190px)]"
+          style={{ clipPath: "polygon(0 6vw, 100% 0, 100% 100%, 0 100%)" }}
+        />
+        <Cutout
+          src={IMAGES.marketing.homeFarmer}
+          alt="Smiling farmer with folded arms"
+          sizes="(min-width: 1280px) 760px, (min-width: 1024px) 620px, (min-width: 768px) 440px, 380px"
+          from={80}
+          drift={20}
+          className="absolute -bottom-3 left-1/2 w-[380px] -translate-x-1/2 md:left-auto md:-right-[60px] md:w-[440px] md:translate-x-0 lg:-right-[70px] lg:w-[620px] xl:-right-[20px] xl:w-[760px]"
+        />
+        <Container className="relative pb-[330px] md:pb-0">
+          <div className="md:max-w-[58%] lg:max-w-[54%]">
+            <h2 className={sectionHeading}>Where we are today</h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/90 lg:text-lg">
               Verified reach as MechAfrica scaled through the SAMA project across Ghana.
             </p>
-          </div>
 
-          <StaggerReveal className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {impactMetrics.map((m) => (
-              <div key={m.label} className="rounded-2xl bg-accent p-6">
-                <div className="font-serif text-3xl font-bold text-primary">
-                  <CountUpValue value={m.value} />
+            <StaggerReveal className="mt-8 grid grid-cols-2 gap-x-6 gap-y-7 lg:mt-10 lg:grid-cols-3 lg:gap-y-9">
+              {impactMetrics.map((m) => (
+                <div key={m.label}>
+                  <div className="font-serif text-[34px] font-bold leading-none text-[#a7ec33] xl:text-5xl">
+                    <CountUpValue value={m.value} />
+                  </div>
+                  <div className="mt-2.5 text-[15px] font-medium text-white">{m.label}</div>
                 </div>
-                <div className="mt-2 text-sm font-medium text-primary/80">{m.label}</div>
-              </div>
-            ))}
-          </StaggerReveal>
+              ))}
+            </StaggerReveal>
 
-          {/* NOTE: "Where we operate" (coverage), "Women on the platform", and
-              "Most-requested services" blocks are hidden for now per request.
-              Their data still lives in site-config (coverage, womenParticipation,
-              mostRequestedServices) so they can be restored later. */}
+            {/* NOTE: "Where we operate" (coverage), "Women on the platform", and
+                "Most-requested services" blocks are hidden for now per request.
+                Their data still lives in site-config (coverage, womenParticipation,
+                mostRequestedServices) so they can be restored later. */}
 
-          <p className="mt-8 text-center text-xs leading-relaxed text-primary/60">
-            Figures reflect reach through {programNote.name} —{" "}
-            {programNote.full} — led by Agrinvest with funding from AGRA.
-          </p>
+            <p className="mt-9 max-w-lg text-[13px] leading-relaxed text-white/80">
+              Figures reflect reach through {programNote.name} —{" "}
+              {programNote.full} — led by Agrinvest with funding from AGRA.
+            </p>
+          </div>
         </Container>
-      </section>
+      </SlantedSection>
 
-      <section className="bg-muted/60 py-12 sm:py-16 md:py-20">
+      <SlantedSection high="right" background="bg-[#f8f7f1]">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               From uncertainty to coordinated delivery
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               A simplified view of what improves when delivery is coordinated.
             </p>
           </div>
 
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <div className="text-sm font-bold text-primary">Before</div>
+              <div className="font-serif text-lg font-bold text-primary">Before</div>
               <ul className="mt-4 space-y-2 text-sm text-primary/80">
                 {[
                   "Farmers spend time searching for providers and negotiating timing.",
@@ -142,7 +159,7 @@ export default async function ImpactPage() {
             </div>
 
             <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <div className="text-sm font-bold text-primary">With MechAfrica</div>
+              <div className="font-serif text-lg font-bold text-primary">With MechAfrica</div>
               <ul className="mt-4 space-y-2 text-sm text-primary/80">
                 {[
                   "Requests are captured consistently and routed to available providers.",
@@ -178,7 +195,7 @@ export default async function ImpactPage() {
               },
             ].map((x) => (
               <figure key={x.label} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
-                <div className="relative h-44 overflow-hidden sm:h-52">
+                <div className={cn("relative h-48 overflow-hidden sm:h-56", slantedPhotoBase)}>
                   <Image
                     src={x.image}
                     alt={x.alt}
@@ -187,20 +204,20 @@ export default async function ImpactPage() {
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
-                <figcaption className="p-4 text-sm font-semibold text-primary">{x.label}</figcaption>
+                <figcaption className="px-5 pb-5 pt-2 text-[15px] font-semibold text-primary">{x.label}</figcaption>
               </figure>
             ))}
           </StaggerReveal>
         </Container>
-      </section>
+      </SlantedSection>
 
-      <section className="bg-white py-12 sm:py-16 md:py-20">
+      <SlantedSection high="left" background="bg-white">
         <Container>
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="font-serif text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
+          <div className="max-w-2xl">
+            <h2 className={cn(sectionHeading, "text-primary")}>
               Impact for every role
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-primary/80 sm:text-base">
+            <p className="mt-4 text-[15px] leading-relaxed text-primary/85 lg:text-lg">
               Better delivery helps farmers plan, providers operate, and field teams coordinate.
             </p>
           </div>
@@ -242,7 +259,7 @@ export default async function ImpactPage() {
             ))}
           </div>
         </Container>
-      </section>
+      </SlantedSection>
 
       <TiltedCallout
         heading="Expand service access in your area"
