@@ -160,3 +160,23 @@ body {
     animation: none;
   }
 }
+
+/* Slow hover for cut-out images. Set --hover-rise and --hover-tilt per image. */
+@keyframes hover-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, calc(var(--hover-rise, 12px) * -1), 0) rotate(var(--hover-tilt, 0deg));
+  }
+}
+
+.animate-hover-drift {
+  animation: hover-drift 3.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hover-drift {
+    animation: none;
+  }
+}

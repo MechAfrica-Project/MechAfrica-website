@@ -17,6 +17,11 @@ import farmField from "../../public/images/marketing/farmField.png";
 import harvesting from "../../public/images/marketing/harvesting.png";
 import homeFarmer from "../../public/images/marketing/homeFarmer.png";
 import homeTractor from "../../public/images/marketing/homeTractor.png";
+import marketsAgent from "../../public/images/marketing/markets/sales-agent.webp";
+import marketsDrone from "../../public/images/marketing/markets/sprayer-drone.webp";
+import marketsFarmer from "../../public/images/marketing/markets/farmer-maize.webp";
+import marketsField from "../../public/images/marketing/markets/maize-field.webp";
+import marketsTractor from "../../public/images/marketing/markets/tractor.webp";
 import mechAppHomeScreen from "../../public/images/marketing/mechAppHomeScreen.png";
 import planting from "../../public/images/marketing/planting.png";
 import ploughing from "../../public/images/marketing/ploughing.png";
@@ -47,6 +52,11 @@ export type MarketingImageKey =
   | "harvesting"
   | "homeFarmer"
   | "homeTractor"
+  | "marketsAgent"
+  | "marketsDrone"
+  | "marketsFarmer"
+  | "marketsField"
+  | "marketsTractor"
   | "mechAppHomeScreen"
   | "planting"
   | "ploughing"
@@ -80,6 +90,11 @@ export const IMAGES: {
     harvesting,
     homeFarmer,
     homeTractor,
+    marketsAgent,
+    marketsDrone,
+    marketsFarmer,
+    marketsField,
+    marketsTractor,
     mechAppHomeScreen,
     planting,
     ploughing,
